@@ -5,9 +5,10 @@ RUN printf "upload_max_filesize=100M\npost_max_size=105M\n" \
 
 ENV DB_FILE=/data/database.db
 
-COPY FileSharePro/ /var/www/html/
+COPY . /var/www/html/
 
-RUN mkdir -p /data/uploads \
+RUN rm -f /var/www/html/Dockerfile /var/www/html/README.md /var/www/html/.gitignore \
+ && mkdir -p /data/uploads \
  && rm -rf /var/www/html/uploads \
  && ln -s /data/uploads /var/www/html/uploads \
  && chown -R www-data:www-data /var/www/html /data
